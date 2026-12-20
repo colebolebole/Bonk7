@@ -4,9 +4,8 @@ A launcher that sets up Windows 7 to run [Megabonk](https://store.steampowered.c
 
 **[Download Bonk7.exe](https://github.com/colebolebole/Bonk7/releases)**
 
-> **Not yet confirmed on Windows 7.** Bonk7 has only been tested on Windows 11, partly by simulating
-> Windows 7. If you try it on a real Windows 7 PC, please
-> [open an issue](https://github.com/colebolebole/Bonk7/issues) and say how it went. **Copy report** gives you
+> **Confirmed working on a real Windows 7 PC** with v0.1.1. It has only been tried on one so far, so if it does
+> not work on yours, please [open an issue](https://github.com/colebolebole/Bonk7/issues). **Copy report** gives you
 > the text to paste.
 
 ![Bonk7 showing a list of checks, with VxKex NEXT still to install](docs/screenshot.png)
