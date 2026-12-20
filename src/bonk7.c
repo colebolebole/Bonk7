@@ -540,12 +540,31 @@ static void JobSteamVx(void) {
     Status(ok ? L"Done. Close Steam completely if it is open, then start it again." : L"Steam was not fully set up: a permission prompt was declined.");
 }
 
+// This controller plugin needs Windows.Gaming.Input, which only Windows 10 has. On Windows 7 it
+// ends the game at startup with "Runtime Error!" (VxKex NEXT issue 471), so it is renamed out of
+// the way. Done before every start because a Steam update or file check puts it back.
+static BOOL DisableGamingInput(void) {
+    WCHAR on[MAX_PATH], off[MAX_PATH];
+    COPY(on, g_game);
+    DirOf(on);
+    if (!APPEND(on, L"\\Megabonk_Data\\Plugins\\x86_64\\Rewired_WindowsGamingInput.dll")) return FALSE;
+    if (!IsFile(on)) return TRUE;
+    COPY(off, on);
+    return APPEND(off, L".off") && MoveFileExW(on, off, MOVEFILE_REPLACE_EXISTING);
+}
+
 static void JobPlay(void) {
     static WCHAR cmd[600], msg[500];
     WCHAR dir[MAX_PATH];
     STARTUPINFOW si;
     PROCESS_INFORMATION pi;
     DWORD code;
+    if (g_needVx && !DisableGamingInput()) {
+        wsprintfW(msg, L"Could not rename Rewired_WindowsGamingInput.dll in Megabonk_Data\\Plugins\\x86_64 (Windows error %u). "
+                       L"Close Megabonk, or rename it yourself, then press Play again.", GetLastError());
+        Status(msg);
+        return;
+    }
     COPY(dir, g_game);
     DirOf(dir);
     COPY(cmd, L"\"");

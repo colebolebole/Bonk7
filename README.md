@@ -20,7 +20,7 @@ Windows 7 does not have, so it cannot start there. [VxKex NEXT](https://github.c
 a free and open-source compatibility layer, supplies them.
 
 Bonk7 checks the PC, installs VxKex NEXT, switches it on for Megabonk and starts the game in Direct3D 11.
-It does not change any game files.
+On Windows 7 it also renames one controller plugin that crashes the game there. It changes no other game files.
 
 ## What you need
 
@@ -49,6 +49,7 @@ If the VxKex download fails (Windows 7 cannot always connect to GitHub), downloa
 | --- | --- |
 | Steam will not start or wants a newer Windows | Click **Steam won't start?**, then close and reopen Steam. |
 | Megabonk will not start | Tick **Tell the game it is on Windows 10**, click **Apply**, then **Play**. |
+| "Runtime Error!" from Microsoft Visual C++ Runtime Library | Use the latest Bonk7, which switches off the plugin known to cause this. |
 | It starts but crashes | Tick **Start without mods** if you use BepInEx. Update the graphics driver. |
 | Still stuck | Click **Copy report** and **Open logs**, then open an issue. |
 
@@ -60,9 +61,12 @@ Valve no longer supports Steam on Windows 7, so a Steam update can break it at a
   before it opens the installer.
 - **VxKex settings:** switched on for `Megabonk.exe`, and for Steam only if you ask. Windows asks for
   permission each time.
+- **`Rewired_WindowsGamingInput.dll`:** renamed to `Rewired_WindowsGamingInput.dll.off` in `Megabonk_Data\Plugins\x86_64`
+  when you press Play. It needs Windows 10 and stops the game from starting on Windows 7.
 - **`Bonk7.ini`:** your options, saved next to `Bonk7.exe`.
 
-To undo it, uninstall VxKex NEXT in Control Panel, then delete `Bonk7.exe` and `Bonk7.ini`.
+To undo it, uninstall VxKex NEXT in Control Panel, delete `Bonk7.exe` and `Bonk7.ini`, then remove `.off` from the plugin's name
+(or verify the game files in Steam).
 
 ## Build it yourself
 
